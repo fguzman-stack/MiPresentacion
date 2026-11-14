@@ -21,6 +21,7 @@ const appIcons: Record<string, string> = {
   codepet: "CP",
   "a-tiempo": "AT",
   "despensa-al-dia": "DA",
+  tinyplanet: "TP",
   documind: "DM",
   counterkeep: "CK",
   sopbuilder: "SB",
@@ -31,6 +32,7 @@ const appLogos: Record<string, string> = {
   codepet: "images/icons/codepet-v320.webp",
   "a-tiempo": "images/icons/a-tiempo-512.png",
   "despensa-al-dia": "images/icons/despensa-al-dia-512.jpg",
+  tinyplanet: "images/tinyplanet/icon.png",
 };
 
 const desktopKindFallback = (lang: Lang) =>
@@ -49,7 +51,7 @@ function showScreenshots(project: Project, lang: Lang) {
     title: `<span style="font-family:Orbitron,sans-serif;font-size:1.05rem">${project.name}</span>`,
     html: `
       <div style="text-align:left;font-family:Inter,sans-serif">
-        <div class="project-gallery ${isDesktop ? "project-gallery-windows" : "project-gallery-mobile"} ${project.id === "codepet" ? "project-gallery-codepet" : ""}">
+        <div class="project-gallery ${isDesktop ? "project-gallery-windows" : "project-gallery-mobile"} ${project.id === "codepet" ? "project-gallery-codepet" : ""} ${project.id === "tinyplanet" ? "project-gallery-tinyplanet" : ""}">
           ${screenshots.map((src, index) => `<a href="${src}" target="_blank" rel="noopener noreferrer" class="project-gallery-item"><img src="${src}" alt="${project.name} screenshot ${index + 1}" loading="lazy" /></a>`).join("")}
         </div>
         <p style="font-size:0.86rem;color:#b9bdd0;line-height:1.7;margin-top:14px">${projectDescription(project, lang)}</p>
@@ -88,14 +90,15 @@ export function MobileShowcase({ lang }: { lang: Lang }) {
                 <span className="app-icon-badge" aria-label={`${p.name} icon`}>
                   {logo ? <img src={logo} alt="" loading="lazy" decoding="async" /> : icon}
                 </span>
-                {p.screenshot ? <div className="phone-frame"><img src={p.screenshot} alt={`${p.name} screenshot`} loading="lazy" decoding="async" /></div> : (
+                {p.screenshot ? <div className={`phone-frame${p.id === "tinyplanet" ? " tinyplanet-phone-frame" : ""}`}><img src={p.screenshot} alt={`${p.name} screenshot`} loading="lazy" decoding="async" /></div> : (
                   <div className="time-art" aria-hidden="true"><div className="clock-orbit"><Clock3 size={72} strokeWidth={1} /></div><span className="time-monogram">{icon}</span><span className="time-wordmark">{p.name}</span></div>
                 )}
                 <span className="art-footnote">{footnote}</span>
               </div>
               <div className="mobile-feature-content">
                 <span className="eyebrow">{kindKey ? t(lang, kindKey) : ""}</span>
-                <h3>{p.name}<span>↗</span></h3>
+                {p.id === "tinyplanet" && <span className="tinyplanet-announcement">{lang === "en" ? "✦ IN DEVELOPMENT · COMING SOON" : lang === "pt" ? "✦ EM DESENVOLVIMENTO · EM BREVE" : lang === "fr" ? "✦ EN DÉVELOPPEMENT · BIENTÔT" : "✦ EN DESARROLLO · PRÓXIMAMENTE"}</span>}
+                <h3>{p.name}{p.id !== "tinyplanet" && <span>↗</span>}</h3>
                 {p.id === "codepet" && <span className="eyebrow">{projectFeature(p, lang)}</span>}
                 <p>{projectDescription(p, lang)}</p>
                 <ul>{projectHighlights(p, lang)?.map(item => <li key={item}><Check size={15} />{item}</li>)}</ul>
@@ -104,9 +107,10 @@ export function MobileShowcase({ lang }: { lang: Lang }) {
                   {p.uptodownUrl && <a className="button button-primary" href={p.uptodownUrl} target="_blank" rel="noopener noreferrer" aria-label={`${uptodownLabel(lang)} — ${p.name}`}>{uptodownLabel(lang)}<ArrowUpRight size={16} /></a>}
                   <button className={`button ${p.uptodownUrl ? "button-secondary" : "button-primary"}`} type="button" onClick={() => showScreenshots(p, lang)}>{screenshotsLabel(lang)}<Images size={16} /></button>
                   {p.downloadUrl && <a className="button button-secondary" href={p.downloadUrl} target="_blank" rel="noopener noreferrer">{t(lang, "mobile_releases")}<ArrowUpRight size={16} /></a>}
-                  {p.url.includes("github.com") && (
+                  {p.url.includes("github.com") && p.id !== "despensa-al-dia" && (
                     <a className="button button-secondary" href={p.url} target="_blank" rel="noopener noreferrer" aria-label={`${p.name} GitHub`}><Github size={16} />GitHub<ArrowUpRight size={15} /></a>
                   )}
+                  {p.id === "tinyplanet" && <a className="button button-primary tinyplanet-website-link" href={p.url} target="_blank" rel="noopener noreferrer">{lang === "en" ? "Official website" : lang === "pt" ? "Site oficial" : lang === "fr" ? "Site officiel" : "Web oficial"}<ArrowUpRight size={16} /></a>}
                 </div>
               </div>
             </article>

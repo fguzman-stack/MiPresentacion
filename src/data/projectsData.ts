@@ -33,15 +33,16 @@ export const projects: Project[] = [
     screenshots: ["images/gallery/codepet-v320-01.webp", "images/gallery/codepet-v320-02.webp", "images/gallery/codepet-v320-03.webp", "images/gallery/codepet-v320-04.webp", "images/gallery/codepet-v320-05.webp", "images/gallery/codepet-v320-06.webp", "images/gallery/codepet-v320-07.webp"]
   },
   {
-    id: "a-tiempo", name: "A Tiempo", type: "mobile", constellation: "satellites",
+    id: "a-tiempo", name: "A Tiempo: Recordatorios y Hábitos", type: "mobile", constellation: "satellites",
+    uptodownUrl: "https://a-tiempo.uptodown.com/android",
     taglineES: "Un espacio para organizar tu día y cuidar tus hábitos.", taglineEN: "A space to organize your day and nurture your habits.", taglinePT: "Um espaço para organizar seu dia e cuidar dos hábitos.", taglineFR: "Un espace pour organiser votre journée et prendre soin de vos habitudes.",
     url: "https://fguzman-stack.github.io/ATiempo---informacion/", tech: ["Kotlin", "Jetpack Compose", "Room", "Firebase"], color: "#b7a6ff", color2: "#e0b6d5", preview: "linear-gradient(135deg, #292445, #181c30)",
-    feature: "Recordatorios · Diario · Rachas · Datos locales", featureEN: "Reminders · Journal · Streaks · Local data", featurePT: "Lembretes · Diário · Sequências · Dados locais", featureFR: "Rappels · Journal · Séries · Données locales",
-    descriptionES: "Recordatorios a la hora que necesitas, un diario para tus notas y rachas para acompañar tus hábitos. La información personal se guarda en el dispositivo con Room SQLite, sin crear una cuenta.",
-    descriptionEN: "Timely reminders, a journal for your notes and streaks to support your habits. Personal information is stored on your device with Room SQLite, without creating an account.",
-    descriptionPT: "Lembretes na hora certa, um diário para suas notas e sequências para apoiar seus hábitos. As informações pessoais ficam no dispositivo com Room SQLite, sem criar conta.",
-    descriptionFR: "Des rappels au bon moment, un journal pour vos notes et des séries pour soutenir vos habitudes. Les informations personnelles restent sur l'appareil avec Room SQLite, sans créer de compte.",
-    highlightsES: ["Alarmas exactas y notificaciones", "Diario, rachas y preferencias locales", "Firebase Analytics y Crashlytics"], highlightsEN: ["Exact alarms and notifications", "Local journal, streaks and preferences", "Firebase Analytics and Crashlytics"], highlightsPT: ["Alarmes exatos e notificações", "Diário, sequências e preferências locais", "Firebase Analytics e Crashlytics"], highlightsFR: ["Alarmes exactes et notifications", "Journal, séries et préférences locales", "Firebase Analytics et Crashlytics"],
+    feature: "v1.2 · Android 7+ · Recordatorios · Diario · Widgets", featureEN: "v1.2 · Android 7+ · Reminders · Journal · Widgets", featurePT: "v1.2 · Android 7+ · Lembretes · Diário · Widgets", featureFR: "v1.2 · Android 7+ · Rappels · Journal · Widgets",
+    descriptionES: "Ya disponible en Uptodown. Organiza tus intenciones diarias con recordatorios puntuales o recurrentes, agenda mensual, diario, rachas y widgets. Tus recordatorios, notas e historial se guardan localmente; las funciones principales funcionan sin conexión y no necesitas crear una cuenta.",
+    descriptionEN: "Now available on Uptodown. Organize your daily intentions with one-time or recurring reminders, a monthly agenda, journal, streaks and widgets. Your reminders, notes and history are stored locally; core features work offline and no account is required.",
+    descriptionPT: "Já disponível na Uptodown. Organize suas intenções diárias com lembretes pontuais ou recorrentes, agenda mensal, diário, sequências e widgets. Seus lembretes, notas e histórico ficam armazenados localmente; as funções principais funcionam offline e não é preciso criar uma conta.",
+    descriptionFR: "Désormais disponible sur Uptodown. Organisez vos intentions quotidiennes avec des rappels ponctuels ou récurrents, un agenda mensuel, un journal, des séries et des widgets. Vos rappels, notes et historique sont stockés localement ; les fonctions principales marchent hors ligne, sans compte.",
+    highlightsES: ["Versión 1.2 · Android 7.0 o posterior", "Recordatorios puntuales y recurrentes con widgets", "Agenda mensual, diario y seguimiento de rachas", "Datos personales guardados localmente; funciones principales sin conexión"], highlightsEN: ["Version 1.2 · Android 7.0 or later", "One-time and recurring reminders with widgets", "Monthly agenda, journal and streak tracking", "Personal data stored locally; core features work offline"], highlightsPT: ["Versão 1.2 · Android 7.0 ou superior", "Lembretes pontuais e recorrentes com widgets", "Agenda mensal, diário e acompanhamento de sequências", "Dados pessoais armazenados localmente; funções principais offline"], highlightsFR: ["Version 1.2 · Android 7.0 ou ultérieur", "Rappels ponctuels et récurrents avec widgets", "Agenda mensuel, journal et suivi des séries", "Données personnelles stockées localement ; fonctions principales hors ligne"],
     screenshot: "images/gallery/a-tiempo-live.png",
     screenshots: ["images/gallery/a-tiempo-live.png", "images/gallery/a-tiempo-01.png", "images/gallery/a-tiempo-02.png", "images/gallery/a-tiempo-03.png"]
   },
@@ -60,6 +61,22 @@ export const projects: Project[] = [
     highlightsFR: ["Scanner de codes ML Kit + CameraX", "Recettes priorisant les ingrédients qui expirent", "Statistiques mensuelles avec graphique donut", "Widget d'écran d'accueil avec produits urgents"],
     screenshot: "images/gallery/despensa-01-usa-primero.png",
     screenshots: ["images/gallery/despensa-01-usa-primero.png", "images/gallery/despensa-02-inventario.png", "images/gallery/despensa-03-estadisticas.png", "images/gallery/despensa-04-ajustes.png"]
+  },
+  {
+    id: "tinyplanet", name: "TinyPlanet", type: "mobile", constellation: "satellites",
+    taglineES: "Un pequeño mundo que crece contigo.", taglineEN: "A tiny world that grows with you.", taglinePT: "Um pequeno mundo que cresce com você.", taglineFR: "Un petit monde qui grandit avec vous.",
+    url: "https://tinyplanet-web.vercel.app", tech: ["Flutter", "Dart", "Flame"], color: "#8fe0c5", color2: "#a9d8ef", preview: "linear-gradient(145deg, #183d3c, #10252e)",
+    feature: "En desarrollo · Próximamente", featureEN: "In development · Coming soon", featurePT: "Em desenvolvimento · Em breve", featureFR: "En développement · Bientôt",
+    descriptionES: "Un juego acogedor para cuidar tus hábitos y hacer crecer un pequeño planeta. Explora sus biomas, descubre criaturas y acompaña la evolución de tu mundo. Muy pronto.",
+    descriptionEN: "A cozy game about nurturing your habits and growing a tiny planet. Explore biomes, discover creatures and watch your world evolve. Coming soon.",
+    descriptionPT: "Um jogo aconchegante para cultivar seus hábitos e fazer crescer um pequeno planeta. Explore biomas, descubra criaturas e acompanhe a evolução do seu mundo. Em breve.",
+    descriptionFR: "Un jeu chaleureux pour prendre soin de vos habitudes et faire grandir une petite planète. Explorez des biomes, découvrez des créatures et regardez votre monde évoluer. Bientôt.",
+    highlightsES: ["Cuida tus hábitos y ayuda a tu planeta a crecer", "Explora biomas y descubre criaturas", "Una aventura tranquila, sin perder el progreso por inactividad"],
+    highlightsEN: ["Nurture your habits and help your planet grow", "Explore biomes and discover creatures", "A peaceful adventure with no progress lost to inactivity"],
+    highlightsPT: ["Cuide dos seus hábitos e ajude seu planeta a crescer", "Explore biomas e descubra criaturas", "Uma aventura tranquila sem perder progresso por inatividade"],
+    highlightsFR: ["Prenez soin de vos habitudes et faites grandir votre planète", "Explorez des biomes et découvrez des créatures", "Une aventure paisible sans perte de progression en cas d'absence"],
+    screenshot: "images/tinyplanet/planet.png",
+    screenshots: ["images/tinyplanet/planet.png", "images/tinyplanet/activities.png", "images/tinyplanet/evolution.png", "images/tinyplanet/biomes.png", "images/tinyplanet/creatures.png", "images/tinyplanet/settings.png"]
   },
   ...desktopProjects,
 ];
