@@ -163,6 +163,11 @@ export function WindowsShowcase({ lang }: { lang: Lang }) {
                    {p.purchaseUrl && (
                      <a className="button button-primary" href={p.purchaseUrl} target="_blank" rel="noopener noreferrer" aria-label={`${t(lang, "buy_product")} ${p.purchaseStore} — ${p.name}`}>{t(lang, "buy_product")} {p.purchaseStore}<ArrowUpRight size={16} /></a>
                    )}
+                   {p.contraUrl && (
+                     <a className="button button-primary" href={p.contraUrl} target="_blank" rel="noopener noreferrer" aria-label={`${t(lang, "buy_product")} Contra - ${p.name}`}>
+                       {t(lang, "buy_product")} Contra <span aria-hidden="true">↗</span>
+                     </a>
+                   )}
                    <a className="button button-secondary" href={p.url} target="_blank" rel="noopener noreferrer" aria-label={`${t(lang, "product_website")} — ${p.name}`}>{t(lang, "product_website")}<ArrowUpRight size={16} /></a>
                    <button className="text-link" type="button" onClick={() => showScreenshots(p, lang)}>{screenshotsLabel(lang)}<Images size={16} /></button>
                 </div>

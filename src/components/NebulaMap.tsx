@@ -262,6 +262,15 @@ export function NebulaMap({ lang }: { lang: Lang }) {
                 </a>
               </div>
             )}
+            {previewProject.contraUrl && (
+              <div className="px-4 py-2 bg-[#82c91f]/10 border-y border-[#82c91f]/20 text-[0.72rem] text-[#c6ea8b] flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#82c91f]/20 border border-[#82c91f]/40 text-[0.65rem] font-bold tracking-wide text-[#a8f04f]">Contra</span>
+                <span className="opacity-80">{t(lang, "product_payment")}</span>
+                <a href={previewProject.contraUrl} target="_blank" rel="noopener noreferrer" className="ml-auto inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#82c91f] text-[#0e0e25] text-[0.7rem] font-bold hover:brightness-110 transition">
+                  {t(lang, "buy_product")} Contra <ArrowUpRight size={13} />
+                </a>
+              </div>
+            )}
             <div className="preview-iframe-wrap">
               {(() => {
                 if (previewProject.type === "desktop") {

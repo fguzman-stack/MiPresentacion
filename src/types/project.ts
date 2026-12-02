@@ -31,6 +31,7 @@ export interface Project {
   screenshots?: string[];
   downloadUrl?: string;
   uptodownUrl?: string;
+  contraUrl?: string;
   purchaseUrl?: string;
   purchasePrice?: string;
   purchaseStore?: string;

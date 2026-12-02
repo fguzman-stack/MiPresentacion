@@ -156,9 +156,12 @@ section[id] { scroll-margin-top: 105px; }
 .card-feature { font-size: 10px; color: #95a2b6; line-height: 1.7; border-color: #b0ecd54d; margin-top: 12px; }
 .card-content > .italic { font-size: 9px; color: #8f9aab; margin-bottom: 16px; font-style: normal; }
 .tech-tag { font-size: 9px; padding: 5px 8px; color: #aab7cb; background: #ffffff03; border-color: #ffffff12; border-radius: 5px; }
-.card-hover-hud { position: static; inset: auto; opacity: 1; transform: none; pointer-events: auto; padding: 0 22px 20px; background: none; }
+.card-hover-hud { gap: 8px; position: static; inset: auto; opacity: 1; transform: none; pointer-events: auto; padding: 0 22px 20px; background: none; }
 .hud-cta { min-height: 44px; border-radius: 7px; background: #ffffff04; border: 1px solid #ffffff17; color: #d6dfec; justify-content: space-between; font-size: 11px; font-weight: 500; }
 .hud-cta:hover { transform: none; box-shadow: none; background: #b0ecd50e; border-color: #b0ecd54d; color: #c7f2e2; }
+.hud-cta-purchase,
+.hud-cta-purchase:hover { background: #82c91f; border-color: #82c91f; color: #0e0e25; justify-content: center; }
+.hud-cta-purchase:hover { background: #a8f04f; border-color: #a8f04f; }
 .card-preview-fallback { color: #d0d3ea; font: 9px 'JetBrains Mono', monospace; }
 .mobile-card-monogram { font-size: 42px; font-weight: 600; letter-spacing: -3px; }
 .expertise-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }

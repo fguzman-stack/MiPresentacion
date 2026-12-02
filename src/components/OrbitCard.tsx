@@ -110,8 +110,13 @@ export function OrbitCard({ project, index, lang, onClick }: {
       </div>
 
       <div className="card-hover-hud">
+        {project.contraUrl && (
+          <a className="hud-cta hud-cta-purchase" href={project.contraUrl} target="_blank" rel="noopener noreferrer" aria-label={`${t(lang, "buy_product")} Contra - ${project.name}`}>
+            {t(lang, "buy_product")} Contra <span aria-hidden="true">↗</span>
+          </a>
+        )}
         <button
-          className="hud-cta"
+          className={`hud-cta${project.contraUrl ? " hud-cta-secondary" : ""}`}
           data-project={project.id}
           onClick={(e) => {
             e.stopPropagation();

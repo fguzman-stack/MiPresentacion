@@ -136,6 +136,9 @@ img, iframe { max-width: 100%; }
 .orbit-card:hover .card-hover-hud { opacity: 1; transform: translateY(0); pointer-events: auto; }
 .hud-cta { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 12px; border-radius: 12px; border: none; background: linear-gradient(135deg, var(--card-glow, #9b7bff), var(--card-glow-2, #54dcff)); color: #03030c; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease; text-decoration: none; }
 .hud-cta:hover { transform: scale(1.03); box-shadow: 0 8px 24px -8px var(--card-glow, rgba(155,123,255,0.5)); }
+.hud-cta-purchase { background: #82c91f; color: #0e0e25; }
+.hud-cta-purchase:hover { background: #a8f04f; color: #0e0e25; }
+.hud-cta-secondary { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.14); color: rgba(244,241,255,0.8); }
 .nebula-filters { display: flex; justify-content: center; gap: 10px; margin-bottom: 48px; flex-wrap: wrap; }
 .filter-pill { flex-shrink: 0; white-space: nowrap; padding: 8px 20px; border-radius: 100px; border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.02); color: rgba(244,241,255,0.5); font-family: 'Inter', sans-serif; font-size: 0.85rem; font-weight: 500; cursor: pointer; transition: all 0.25s cubic-bezier(0.22,1,0.36,1); backdrop-filter: blur(8px); touch-action: manipulation; min-height: 36px; }
 .filter-pill:hover { border-color: rgba(155,123,255,0.3); color: rgba(244,241,255,0.8); background: rgba(155,123,255,0.06); }

@@ -4,7 +4,7 @@ import type { Project } from "../types/project";
 // belong to the product websites, not to the portfolio.
 export const desktopProjects: Project[] = [
   {
-    id: "counterkeep", name: "CounterKeep", type: "desktop", constellation: "desktop-apps",
+    id: "counterkeep", contraUrl: "https://contra.com/products/TsjGWjgC-counter-keep", name: "CounterKeep", type: "desktop", constellation: "desktop-apps",
     url: "https://fguzman-stack.github.io/CounterKeep-Web/",
     purchaseUrl: "https://francisssco.gumroad.com/l/counterkeep-windows", purchasePrice: "49", purchaseStore: "Gumroad",
     taglineES: "Ventas, inventario y caja para tu negocio local.", taglineEN: "Sales, inventory and cash register for your local business.",
@@ -23,7 +23,7 @@ export const desktopProjects: Project[] = [
     screenshots: ["images/gallery/counterkeep-01.webp", "images/gallery/counterkeep-02.webp", "images/gallery/counterkeep-03.webp"],
   },
   {
-    id: "documind", name: "DocuMind AI", type: "desktop", constellation: "desktop-apps",
+    id: "documind", contraUrl: "https://contra.com/products/FS4pIzUF-docu-mind-ai", name: "DocuMind AI", type: "desktop", constellation: "desktop-apps",
     url: "https://fguzman-stack.github.io/DocuMind-Ai-Web/",
     purchaseUrl: "https://francisssco.gumroad.com/l/documind-ai-windows", purchasePrice: "39", purchaseStore: "Gumroad",
     taglineES: "Pregunta a tus documentos con IA local y fuentes verificables.", taglineEN: "Ask your documents with local AI and traceable sources.",
@@ -41,7 +41,7 @@ export const desktopProjects: Project[] = [
     screenshot: "images/gallery/documind-01.webp", screenshots: ["images/gallery/documind-01.webp", "images/gallery/documind-02.webp"],
   },
   {
-    id: "sopbuilder", name: "SOPBuilder", type: "desktop", constellation: "desktop-apps",
+    id: "sopbuilder", contraUrl: "https://contra.com/products/ApOkU5gQ-sop-builder", name: "SOPBuilder", type: "desktop", constellation: "desktop-apps",
     url: "https://fguzman-stack.github.io/SOPBuilder-Web/",
     purchaseUrl: "https://francisssco.gumroad.com/l/sopbuilder-windows", purchasePrice: "39", purchaseStore: "Gumroad",
     taglineES: "Convierte tu conocimiento en procedimientos claros y ejecutables.", taglineEN: "Turn your knowledge into clear, actionable procedures.",
@@ -59,7 +59,7 @@ export const desktopProjects: Project[] = [
     screenshot: "images/gallery/sopbuilder-01.webp", screenshots: ["images/gallery/sopbuilder-01.webp", "images/gallery/sopbuilder-02.webp"],
   },
   {
-    id: "restaurant-costing", name: "Restaurant Costing System Professional", type: "desktop", constellation: "desktop-apps",
+    id: "restaurant-costing", contraUrl: "https://contra.com/products/Q9855AhF-restaurant-costing-system-professional", name: "Restaurant Costing System Professional", type: "desktop", constellation: "desktop-apps",
     url: "https://fguzman-stack.github.io/RestaurantCosting-Web/",
     purchaseUrl: "https://francisssco.gumroad.com/l/restaurant-costing-windows", purchasePrice: "39", purchaseStore: "Gumroad",
     taglineES: "Conoce el costo real de tus recetas y controla tus márgenes.", taglineEN: "Know your recipe costs and take control of your margins.",
