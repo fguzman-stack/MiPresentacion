@@ -1,5 +1,7 @@
 {
   "routes": [
+    { "src": "/codepet(?:/index\\.html|/)?$", "headers": { "Location": "https://fguzman-stack.github.io/CodePet-Web/" }, "status": 308 },
+    { "src": "/codepet/privacy(?:/index\\.html|/)?$", "headers": { "Location": "https://fguzman-stack.github.io/CodePet-Web/privacy.html" }, "status": 308 },
     { "handle": "filesystem" },
     { "src": "/.*", "dest": "/404.html", "status": 404 }
   ]
