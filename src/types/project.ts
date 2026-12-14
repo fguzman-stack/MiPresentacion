@@ -9,6 +9,8 @@ export interface Project {
   taglinePT?: string;
   taglineFR?: string;
   url: string;
+  /** Sitio oficial del producto, distinto al repositorio o a la página de descarga. */
+  websiteUrl?: string;
   type: ProjectType;
   tech: string[];
   constellation: Constellation;

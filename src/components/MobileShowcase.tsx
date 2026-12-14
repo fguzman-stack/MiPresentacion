@@ -1,4 +1,4 @@
-import { ArrowUpRight, Check, Clock3, GitBranch as Github, Images, Monitor, Smartphone } from "lucide-react";
+import { ArrowUpRight, Check, Clock3, GitBranch as Github, Globe, Images, Monitor, Smartphone } from "lucide-react";
 import Swal from "sweetalert2";
 import { projects } from "../data/projectsData";
 import { t, type Lang } from "../lib/i18n";
@@ -55,7 +55,7 @@ function showScreenshots(project: Project, lang: Lang) {
           ${screenshots.map((src, index) => `<a href="${src}" target="_blank" rel="noopener noreferrer" class="project-gallery-item"><img src="${src}" alt="${project.name} screenshot ${index + 1}" loading="lazy" /></a>`).join("")}
         </div>
         <p style="font-size:0.86rem;color:#b9bdd0;line-height:1.7;margin-top:14px">${projectDescription(project, lang)}</p>
-        ${project.id === "codepet" ? `<a class="text-link" href="${project.url}" target="_blank" rel="noopener noreferrer">${t(lang, "product_website")} ↗</a>` : ""}
+        ${project.websiteUrl ? `<a class="text-link" href="${project.websiteUrl}" target="_blank" rel="noopener noreferrer">${t(lang, "mobile_website")} ↗</a>` : ""}
       </div>
     `,
     showCancelButton: false,
@@ -107,6 +107,7 @@ export function MobileShowcase({ lang }: { lang: Lang }) {
                 <div className="feature-links">
                   {p.uptodownUrl && <a className="button button-primary" href={p.uptodownUrl} target="_blank" rel="noopener noreferrer" aria-label={`${uptodownLabel(lang)} — ${p.name}`}>{uptodownLabel(lang)}<ArrowUpRight size={16} /></a>}
                   <button className={`button ${p.uptodownUrl ? "button-secondary" : "button-primary"}`} type="button" onClick={() => showScreenshots(p, lang)}>{screenshotsLabel(lang)}<Images size={16} /></button>
+                  {p.websiteUrl && <a className="button button-website" href={p.websiteUrl} target="_blank" rel="noopener noreferrer" aria-label={`${t(lang, "mobile_website")} — ${p.name}`}>{t(lang, "mobile_website")}<Globe size={16} aria-hidden="true" /><ArrowUpRight size={14} aria-hidden="true" /></a>}
                   {p.downloadUrl && <a className="button button-secondary" href={p.downloadUrl} target="_blank" rel="noopener noreferrer">{t(lang, "mobile_releases")}<ArrowUpRight size={16} /></a>}
                   {p.url.includes("github.com") && p.id !== "despensa-al-dia" && (
                     <a className="button button-secondary" href={p.url} target="_blank" rel="noopener noreferrer" aria-label={`${p.name} GitHub`}><Github size={16} />GitHub<ArrowUpRight size={15} /></a>
