@@ -55,6 +55,7 @@ function showScreenshots(project: Project, lang: Lang) {
           ${screenshots.map((src, index) => `<a href="${src}" target="_blank" rel="noopener noreferrer" class="project-gallery-item"><img src="${src}" alt="${project.name} screenshot ${index + 1}" loading="lazy" /></a>`).join("")}
         </div>
         <p style="font-size:0.86rem;color:#b9bdd0;line-height:1.7;margin-top:14px">${projectDescription(project, lang)}</p>
+        ${project.id === "codepet" ? `<a class="text-link" href="${project.url}" target="_blank" rel="noopener noreferrer">${t(lang, "product_website")} ↗</a>` : ""}
       </div>
     `,
     showCancelButton: false,
@@ -90,7 +91,7 @@ export function MobileShowcase({ lang }: { lang: Lang }) {
                 <span className="app-icon-badge" aria-label={`${p.name} icon`}>
                   {logo ? <img src={logo} alt="" loading="lazy" decoding="async" /> : icon}
                 </span>
-                {p.screenshot ? <div className={`phone-frame${p.id === "tinyplanet" ? " tinyplanet-phone-frame" : ""}`}><img src={p.screenshot} alt={`${p.name} screenshot`} loading="lazy" decoding="async" /></div> : (
+                {p.screenshot ? <div className={`phone-frame${p.id === "tinyplanet" ? " tinyplanet-phone-frame" : ""}`}><img src={p.screenshot} alt={p.id === "codepet" ? t(lang, "mobile_codepet_alt") : `${p.name} screenshot`} loading="lazy" decoding="async" /></div> : (
                   <div className="time-art" aria-hidden="true"><div className="clock-orbit"><Clock3 size={72} strokeWidth={1} /></div><span className="time-monogram">{icon}</span><span className="time-wordmark">{p.name}</span></div>
                 )}
                 <span className="art-footnote">{footnote}</span>

@@ -7,8 +7,7 @@ button { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--mint); outline-offset: 5px; }
 section[id] { scroll-margin-top: 105px; }
 .portfolio-shell { position: relative; isolation: isolate; color: #f1f3f8; overflow: clip; }
-.ambient-background { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse 650px 650px at 85% 9%, #7663a41c, transparent), radial-gradient(ellipse 600px 750px at 5% 33%, #367a6810, transparent), #090c13; }
-.ambient-background::before { content: ''; position: absolute; inset: 0 0 auto; height: 950px; background-image: radial-gradient(#b6bfda70 .7px, transparent .7px); background-size: 73px 73px; mask-image: linear-gradient(transparent, #0006, transparent); }
+.ambient-background { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
 .skip-link { position: fixed; top: 15px; left: 20px; padding: 12px 20px; z-index: 3000; background: #b0ecd5; color: #090c13; border-radius: 8px; clip-path: inset(100%); }
 .skip-link:focus { clip-path: none; }
 .site-header { position: sticky; top: 0; z-index: 100; max-width: 1320px; margin: 0 auto; height: 88px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 40px; background: #090c13e6; backdrop-filter: blur(20px); border-bottom: 1px solid var(--line); }
@@ -37,7 +36,7 @@ section[id] { scroll-margin-top: 105px; }
 .button-primary { color: #17201e; background: #b0ecd5; border: 1px solid #c4f7e3; }
 .button-primary:hover { background: #c8f4e4; }
 .button-secondary { background: #ffffff03; color: #d7dce6; border: 1px solid #ffffff26; }
-.hero-stack { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 30px; font-size: 10px; color: #8992a5; }
+.hero-stack { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 30px; font-size: 10px; color: #ccc7dd; text-shadow: 0 1px 4px #02020a, 0 0 10px #02020a; }
 .hero-stack i { width: 3px; height: 3px; background: #4f586a; border-radius: 50%; }
 .hero-art { position: relative; height: 450px; min-width: 0; }
 .orbital-ring { position: absolute; border: 1px solid #a2b3d414; border-radius: 50%; left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: none; }
@@ -216,7 +215,16 @@ section[id] { scroll-margin-top: 105px; }
 .project-gallery-desktop .project-gallery-item { min-height: 250px; }
 .project-gallery-mobile .project-gallery-item { aspect-ratio: 9 / 16; }
 .project-gallery-codepet .project-gallery-item img { height: auto; object-fit: contain; }
-.project-gallery-codepet .project-gallery-item { aspect-ratio: auto; align-self: start; }
+.project-gallery-codepet .project-gallery-item { aspect-ratio: 411 / 891; align-self: start; }
+@media (max-width: 600px) {
+  .swal2-popup:has(.project-gallery-codepet) { padding: 16px !important; }
+  .swal2-popup:has(.project-gallery-codepet) .swal2-html-container { padding: 4px; }
+  .project-gallery-codepet {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-height: min(43svh, 400px);
+    gap: 10px;
+  }
+}
 .project-gallery-windows { grid-template-columns: minmax(0, 1fr); max-height: 68vh; overflow-y: auto; padding: 2px; scrollbar-gutter: stable; }
 .project-gallery-windows .project-gallery-item { aspect-ratio: auto; }
 .project-gallery-windows .project-gallery-item img { height: auto; object-fit: contain; }
@@ -328,9 +336,24 @@ section[id] { scroll-margin-top: 105px; }
 
 /* Space identity layer */
 .galaxy-shell { background: #02020a; }
-.galaxy-background { position: fixed; background: radial-gradient(circle at 72% 16%, rgba(126,92,255,.34), transparent 24%), radial-gradient(circle at 15% 48%, rgba(84,220,255,.16), transparent 28%), radial-gradient(circle at 88% 74%, rgba(255,99,184,.16), transparent 26%), linear-gradient(180deg, #02020a 0%, #060718 52%, #02020a 100%); }
-.galaxy-background::before { height: 100%; background-image: radial-gradient(circle at 12% 18%, rgba(255,255,255,.9) 0 1px, transparent 1.6px), radial-gradient(circle at 62% 8%, rgba(180,210,255,.75) 0 1px, transparent 1.5px), radial-gradient(circle at 42% 62%, rgba(255,255,255,.72) 0 1px, transparent 1.5px), radial-gradient(circle at 80% 52%, rgba(196,181,253,.58) 0 1px, transparent 1.5px); background-size: 260px 260px, 340px 340px, 420px 420px, 520px 520px; mask-image: linear-gradient(#000, #000); opacity: .58; animation: starDrift 28s linear infinite; }
-.galaxy-background::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 48%, rgba(2,2,10,.68) 92%), linear-gradient(115deg, transparent 0 40%, rgba(255,255,255,.035) 49%, transparent 58%); pointer-events: none; }
+.galaxy-background::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/orbital/polvo.webp') center / cover no-repeat;
+  filter: var(--nebula-filter, none);
+  opacity: .88;
+}
+/* Keep both ends of the diagonal nebula in view on narrow screens. */
+@media (orientation: portrait) {
+  .galaxy-background::before {
+    inset: 50% auto auto 50%;
+    width: 100lvh;
+    height: 100vw;
+    transform: translate(-50%, -50%) rotate(-90deg);
+  }
+}
+.galaxy-background::after { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle at 12% 18%, rgba(255,255,255,.9) 0 1px, transparent 1.6px), radial-gradient(circle at 62% 8%, rgba(180,210,255,.75) 0 1px, transparent 1.5px), radial-gradient(circle at 42% 62%, rgba(255,255,255,.72) 0 1px, transparent 1.5px), radial-gradient(circle at 80% 52%, rgba(196,181,253,.58) 0 1px, transparent 1.5px); background-size: 260px 260px, 340px 340px, 420px 420px, 520px 520px; opacity: .32; animation: starDrift 28s linear infinite; }
 @keyframes starDrift { to { background-position: 80px 120px, -120px 80px, 90px -140px, -70px -90px; } }
 .observatory-header { background: rgba(3,3,14,.72); border-color: rgba(151,127,255,.16); box-shadow: 0 0 35px rgba(84,220,255,.04); }
 .brand-symbol { color: #fff; text-shadow: 0 0 22px rgba(155,123,255,.45); }
@@ -343,7 +366,7 @@ section[id] { scroll-margin-top: 105px; }
 .language-select::after { content: '▾'; position: absolute; right: 12px; top: 50%; transform: translateY(-52%); color: #54dcff; font-size: 10px; pointer-events: none; }
 .orbital-hero { min-height: calc(100vh - 88px); }
 .hero-section h1 { font-family: 'Orbitron', Inter, sans-serif; font-weight: 900; letter-spacing: -.07em; }
-.hero-description { color: #bbb4d5; }
+.hero-description { color: #cec9df; text-shadow: 0 1px 5px var(--space-base); }
 .gradient-text { background: linear-gradient(110deg, #7e5cff 0%, #d66bff 45%, #ff78ae 72%, #54dcff 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 16px rgba(139,108,255,.18)); }
 .button-primary { color: #050510; background: linear-gradient(135deg, #8b6cff, #d66bff 54%, #54dcff); border-color: rgba(255,255,255,.28); box-shadow: 0 10px 30px rgba(126,92,255,.26); }
 .button-primary:hover { background: linear-gradient(135deg, #9d86ff, #e283ff 54%, #72e5ff); }
