@@ -7,7 +7,6 @@ button { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--mint); outline-offset: 5px; }
 section[id] { scroll-margin-top: 105px; }
 .portfolio-shell { position: relative; isolation: isolate; color: #f1f3f8; overflow: clip; }
-.ambient-background { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
 .skip-link { position: fixed; top: 15px; left: 20px; padding: 12px 20px; z-index: 3000; background: #b0ecd5; color: #090c13; border-radius: 8px; clip-path: inset(100%); }
 .skip-link:focus { clip-path: none; }
 .site-header { position: sticky; top: 0; z-index: 100; max-width: 1320px; margin: 0 auto; height: 88px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 40px; background: #090c13e6; backdrop-filter: blur(20px); border-bottom: 1px solid var(--line); }
@@ -190,9 +189,6 @@ section[id] { scroll-margin-top: 105px; }
 .contact-links { display: flex; gap: 10px; flex-wrap: wrap; }
 .contact-links a { flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 14px; border-radius: 12px; border: 1px solid rgba(151,127,255,.18); background: rgba(255,255,255,.035); font-size: 12px; font-weight: 600; color: #c7cee0; transition: border-color .2s, background .2s, color .2s; }
 .contact-links a:hover { color: #fff; border-color: rgba(84,220,255,.42); background: rgba(84,220,255,.08); }
-.site-footer { max-width: 1160px; margin: auto; padding: 30px 0; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.site-footer p, .site-footer > a:last-child { font-size: 10px; color: #8f9bb0; }
-.site-footer .brand-symbol { font-size: 28px; }
 .preview-overlay { z-index: 1200; }
 .preview-btn-close, .preview-btn-external { min-width: 44px; min-height: 44px; }
 .preview-header-title { font-family: Inter, sans-serif; }
@@ -239,7 +235,6 @@ section[id] { scroll-margin-top: 105px; }
   .code-body { font-size: 9px; padding: 20px 15px; }
   .section { padding: 75px 28px; }
   .nebula-map { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .site-footer { margin: 0 28px; }
 }
 @media (max-width: 760px) {
   #inicio.hero-section h1 { font-size: clamp(40px, 8.3vw, 62px) !important; }
@@ -294,8 +289,6 @@ section[id] { scroll-margin-top: 105px; }
   .contact-panel { padding: 30px 24px; }
   .contact-grid { grid-template-columns: 1fr; gap: 26px; }
   .contact-intro > p { max-width: none; }
-  .site-footer { margin: 0 24px; flex-wrap: wrap; padding: 24px 0; gap: 18px; }
-  .site-footer p span { display: none; }
 }
 @media (max-width: 480px) {
   .hero-section { padding-top: 42px; }
@@ -328,7 +321,6 @@ section[id] { scroll-margin-top: 105px; }
   .ce-text strong { font-size: 12px; letter-spacing: -.03em; }
   .contact-email > svg { width: 16px; }
   .contact-links a { flex-basis: calc(50% - 5px); font-size: 11px; gap: 6px; }
-  .site-footer > a:last-child { width: 100%; text-align: right; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
@@ -336,23 +328,6 @@ section[id] { scroll-margin-top: 105px; }
 
 /* Space identity layer */
 .galaxy-shell { background: #02020a; }
-.galaxy-background::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: url('/orbital/polvo.webp') center / cover no-repeat;
-  filter: var(--nebula-filter, none);
-  opacity: .88;
-}
-/* Keep both ends of the diagonal nebula in view on narrow screens. */
-@media (orientation: portrait) {
-  .galaxy-background::before {
-    inset: 50% auto auto 50%;
-    width: 100lvh;
-    height: 100vw;
-    transform: translate(-50%, -50%) rotate(-90deg);
-  }
-}
 .galaxy-background::after { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle at 12% 18%, rgba(255,255,255,.9) 0 1px, transparent 1.6px), radial-gradient(circle at 62% 8%, rgba(180,210,255,.75) 0 1px, transparent 1.5px), radial-gradient(circle at 42% 62%, rgba(255,255,255,.72) 0 1px, transparent 1.5px), radial-gradient(circle at 80% 52%, rgba(196,181,253,.58) 0 1px, transparent 1.5px); background-size: 260px 260px, 340px 340px, 420px 420px, 520px 520px; opacity: .32; animation: starDrift 28s linear infinite; }
 @keyframes starDrift { to { background-position: 80px 120px, -120px 80px, 90px -140px, -70px -90px; } }
 .observatory-header { background: rgba(3,3,14,.72); border-color: rgba(151,127,255,.16); box-shadow: 0 0 35px rgba(84,220,255,.04); }

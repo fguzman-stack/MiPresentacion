@@ -1,28 +1,45 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" id="inicio">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060718">
   <title>Precios | Software Windows | Francisco Guzmán</title>
   <meta name="description" content="Precio de Restaurant Costing System Professional: licencia perpetua de US$39 para un negocio y una sede.">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://miportafolio-fguz.vercel.app/pricing/">
-  <link rel="stylesheet" href="/legal.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/legal.css">
+  <script type="module" src="/src/legal.ts"></script>
 </head>
 <body>
-  <header class="legal-nav">
-    <a class="brand" href="/">fg<span>.</span> / PORTFOLIO</a>
-    <nav class="nav-links" aria-label="Navegación principal"><a href="/">Inicio</a><a href="/terms/">Términos</a><a href="/privacy/">Privacidad</a><a href="/refunds/">Reembolsos</a></nav>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <div class="ambient-background galaxy-background" aria-hidden="true"></div>
+  <header class="legal-header">
+    <div class="legal-nav">
+      <a class="brand" href="/" aria-label="Portafolio de Francisco Guzmán"><b>fg<span>.</span></b> Orbital<br>Portfolio</a>
+      <nav class="nav-links" aria-label="Precios e información legal">
+        <a href="/pricing/" aria-current="page">Precios</a>
+        <a href="/terms/">Términos</a>
+        <a href="/privacy/">Privacidad</a>
+        <a href="/refunds/">Reembolsos</a>
+      </nav>
+      <a class="back" href="/"><span aria-hidden="true">←</span> Volver al portafolio</a>
+    </div>
   </header>
-  <main class="legal-main">
-    <span class="eyebrow">Software Windows · Precio claro</span>
-    <h1>Tu cocina.<br>Con números claros.</h1>
-    <p class="lead">Restaurant Costing System Professional ayuda a restaurantes, cafeterías, panaderías y cocinas pequeñas a revisar costos de recetas, inventario y compras desde Windows.</p>
+  <main class="legal-main" id="contenido">
+    <div class="legal-hero">
+      <div>
+        <div class="eyebrow">Software Windows · Precio claro</div>
+        <h1>Tu cocina. <span>Con números claros.</span></h1>
+        <p class="lead">Restaurant Costing System Professional ayuda a restaurantes, cafeterías, panaderías y cocinas pequeñas a revisar costos de recetas, inventario y compras desde Windows.</p>
+      </div>
+      <img class="planet" src="/orbital/anillos.webp" width="1100" height="758" alt="" fetchpriority="high">
+    </div>
     <div class="pricing-layout">
       <article class="legal-card">
         <h2>Un espacio para toda la operación</h2>
         <p>De los ingredientes al costo por porción. Del inventario a la siguiente compra. Trabaja con información local, sin convertir tu día en otra hoja de cálculo.</p>
-        <img class="product-preview" src="/images/gallery/restaurant-costing-01.webp" alt="Vista de Restaurant Costing System Professional" width="1600" height="900">
+        <img class="product-preview" src="/images/gallery/restaurant-costing-01.webp" alt="Vista de Restaurant Costing System Professional" width="1600" height="900" loading="lazy">
         <h2>Todo lo incluido</h2>
         <ul>
           <li>Costos totales y por porción de recetas.</li>
@@ -49,6 +66,12 @@
       </aside>
     </div>
   </main>
-  <footer class="legal-footer"><span>© 2026 Francisco Guzmán · Santiago, Chile</span><nav aria-label="Información legal"><a href="/terms/">Términos</a><a href="/privacy/">Privacidad</a><a href="/refunds/">Reembolsos</a><a href="mailto:familiazv2016@gmail.com">Contacto</a></nav></footer>
+  <footer class="orbital-footer">
+    <div class="footer-inner">
+      <div class="footer-signature"><a class="brand-symbol" href="/" aria-label="Inicio">fg<span>.</span></a><p>© 2026 Francisco Guzmán<span>Santiago, Chile</span></p></div>
+      <nav class="footer-legal-links" aria-label="Información legal"><a href="/terms/">Términos</a><a href="/privacy/">Privacidad</a><a href="/refunds/">Reembolsos</a><a href="mailto:familiazv2016@gmail.com">Contacto</a></nav>
+      <a class="footer-top" href="#inicio">Volver arriba<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+    </div>
+  </footer>
 </body>
 </html>

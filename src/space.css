@@ -1,0 +1,66 @@
+/* Shared palettes: dark space surfaces, readable text, luminous accents. */
+:root {
+  color-scheme: dark;
+  --space-base: #02020a;
+  --space-deep: #060718;
+  --space-panel: #0e0e25;
+  --space-accent: #9b7bff;
+  --space-secondary: #d66bff;
+  --space-highlight: #54dcff;
+  --space-warm: #ff78ae;
+  --space-soft: #c4b5fd;
+  --space-rgb: 126, 92, 255;
+  --space-highlight-rgb: 84, 220, 255;
+  --space-secondary-rgb: 255, 99, 184;
+  --accent: var(--space-accent);
+  --accent2: var(--space-secondary);
+  --cyan: var(--space-highlight);
+  --mint: var(--space-highlight);
+  --line: rgba(var(--space-rgb), .2);
+}
+:root[data-theme="green"] {
+  --nebula-filter: hue-rotate(-110deg) brightness(1.18);
+  --space-base: #020a08; --space-deep: #071b15; --space-panel: #0b231c;
+  --space-accent: #57dfad; --space-secondary: #9bf09e; --space-highlight: #70f0dc; --space-warm: #d1ee82; --space-soft: #b2ecd0;
+  --space-rgb: 57, 202, 147; --space-highlight-rgb: 112, 240, 220; --space-secondary-rgb: 165, 231, 111;
+}
+:root[data-theme="red"] {
+  --nebula-filter: hue-rotate(78deg);
+  --space-base: #0c0307; --space-deep: #210913; --space-panel: #270e1b;
+  --space-accent: #ff717c; --space-secondary: #ff9690; --space-highlight: #ffbd9c; --space-warm: #ff6fa8; --space-soft: #fbc1ca;
+  --space-rgb: 240, 70, 96; --space-highlight-rgb: 255, 189, 156; --space-secondary-rgb: 255, 111, 168;
+}
+:root[data-theme="sky"] {
+  --nebula-filter: hue-rotate(-68deg) brightness(1.2);
+  --space-base: #02090f; --space-deep: #061c2b; --space-panel: #0c2235;
+  --space-accent: #54dcff; --space-secondary: #79baff; --space-highlight: #9cf2ed; --space-warm: #b4d9ff; --space-soft: #b6e8fa;
+  --space-rgb: 38, 187, 240; --space-highlight-rgb: 156, 242, 237; --space-secondary-rgb: 70, 132, 255;
+}
+:root[data-theme="supernova"] {
+  --nebula-filter: hue-rotate(114deg) brightness(1.22);
+  --space-base: #0d0702; --space-deep: #241407; --space-panel: #2a190d;
+  --space-accent: #ffca64; --space-secondary: #ff9c42; --space-highlight: #ffe395; --space-warm: #ff8552; --space-soft: #f6dcaa;
+  --space-rgb: 255, 166, 51; --space-highlight-rgb: 255, 227, 149; --space-secondary-rgb: 255, 110, 42;
+}
+body, .galaxy-shell { background: var(--space-base); }
+::selection { background: var(--space-soft); color: var(--space-base); }
+* { scrollbar-color: var(--space-accent) var(--space-base); }
+.galaxy-background { background: radial-gradient(circle at 72% 16%, rgba(var(--space-rgb), .34), transparent 24%), radial-gradient(circle at 15% 48%, rgba(var(--space-highlight-rgb), .16), transparent 28%), radial-gradient(circle at 88% 74%, rgba(var(--space-secondary-rgb), .16), transparent 26%), linear-gradient(180deg, var(--space-base), var(--space-deep) 52%, var(--space-base)); }
+.ambient-background { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.galaxy-background::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/orbital/polvo.webp') center / cover no-repeat;
+  filter: var(--nebula-filter, none);
+  opacity: .88;
+}
+/* Keep both ends of the diagonal nebula in view on narrow screens. */
+@media (orientation: portrait) {
+  .galaxy-background::before {
+    inset: 50% auto auto 50%;
+    width: 100lvh;
+    height: 100vw;
+    transform: translate(-50%, -50%) rotate(-90deg);
+  }
+}

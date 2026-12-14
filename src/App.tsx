@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { MotionConfig } from "framer-motion";
 import Lenis from "lenis";
-import { ArrowDown, ArrowUpRight, Code2, GitBranch as Github, Globe, Layers, Mail, Menu, MessageCircle, Satellite, Smartphone, X } from "lucide-react";
+import { ArrowDown, ArrowUp, ArrowUpRight, Code2, FileText, GitBranch as Github, Globe, Layers, Mail, Menu, MessageCircle, RotateCcw, Satellite, ShieldCheck, Smartphone, Tag, X } from "lucide-react";
 import { NebulaMap } from "./components/NebulaMap";
 import { MobileShowcase, WindowsShowcase } from "./components/MobileShowcase";
 import { Collaborations } from "./components/Collaborations";
@@ -136,7 +136,21 @@ export default function App() {
             </section>
             <section id="contacto" className="section contact-section"><div className="contact-panel command-panel"><div className="contact-grid"><div className="contact-intro"><span className="eyebrow">{t(lang, "contact_kicker")}</span><h2>{t(lang, "contact_title_a")}<br /><span className="gradient-text">{t(lang, "contact_title_b")}</span></h2><p>{t(lang, "contact_desc")}</p></div><div className="contact-rail"><a className="contact-email" href="mailto:familiazv2016@gmail.com"><span className="ce-icon"><Mail size={19} /></span><span className="ce-text"><small>{t(lang, "contact_email_label")}</small><strong>familiazv2016@gmail.com</strong></span><ArrowUpRight size={18} /></a><span className="contact-or">{t(lang, "contact_or_label")}</span><div className="contact-links"><a href="https://github.com/fguzman-stack" target="_blank" rel="noopener noreferrer"><Github size={16} /><span>GitHub</span></a><a href="https://www.linkedin.com/in/francisco-guzm%C3%A1n-745b5b372/" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span></a><a href="https://api.whatsapp.com/send?phone=56939439403" target="_blank" rel="noopener noreferrer"><MessageCircle size={16} /><span>WhatsApp</span></a></div></div></div></div></section>
           </main>
-           <footer className="site-footer"><a className="brand-symbol" href="#inicio">fg<span>.</span></a><p>© {new Date().getFullYear()} Francisco Guzmán <span>· {t(lang, "footer_text")}</span></p><nav className="footer-legal-links" aria-label="Legal"><a href="/pricing/">Precios</a><a href="/terms/">Términos</a><a href="/privacy/">Privacidad</a><a href="/refunds/">Reembolsos</a></nav><a href="#inicio">{t(lang, "back_top")} ↑</a></footer>
+          <footer className="orbital-footer">
+            <div className="footer-inner">
+              <div className="footer-signature">
+                <a className="brand-symbol" href="#inicio" aria-label="Francisco Guzmán">fg<span>.</span></a>
+                <p>© {new Date().getFullYear()} Francisco Guzmán<span>{t(lang, "footer_text")}</span></p>
+              </div>
+              <nav className="footer-legal-links" aria-label="Información legal">
+                <a href="/pricing/"><Tag aria-hidden="true" />Precios</a>
+                <a href="/terms/"><FileText aria-hidden="true" />Términos</a>
+                <a href="/privacy/"><ShieldCheck aria-hidden="true" />Privacidad</a>
+                <a href="/refunds/"><RotateCcw aria-hidden="true" />Reembolsos</a>
+              </nav>
+              <a className="footer-top" href="#inicio">{t(lang, "back_top")}<ArrowUp aria-hidden="true" /></a>
+            </div>
+          </footer>
         </div>
       </MotionConfig>
     </LangContext.Provider>
